@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DompetCerdas — Dampak E-Wallet terhadap Keuangan Mahasiswa</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--p:#4f46e5;--p2:#06b6d4;--ok:#10b981;--wa:#f59e0b;--er:#ef4444;--sh:0 10px 30px -12px rgba(15,23,42,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--card:#131a2e;--tx:#e8ecf8;--mu:#93a0bd;--bd:#232c47;--sh:0 10px 30px -12px #000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1020;--card:#131a2e;--tx:#e8ecf8;--mu:#93a0bd;--bd:#232c47;--sh:0 10px 30px -12px #000;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.55}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-weight:800;font-size:19px;display:flex;gap:8px;align-items:center}.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--p),var(--p2));display:grid;place-items:center;color:#fff;font-style:normal}
+nav a{color:var(--mu);text-decoration:none;font-size:14px;margin-left:16px;font-weight:500}
+.hero{background:linear-gradient(135deg,#312e81,#4f46e5 50%,#06b6d4);color:#fff;border-radius:28px;padding:44px 34px;position:relative;overflow:hidden;margin-top:6px}
+.hero:after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero h1{font-size:clamp(26px,5vw,44px);line-height:1.12;margin:10px 0;max-width:680px;font-weight:800}
+.hero p{max-width:600px;opacity:.9;margin:0 0 22px}.tag{background:rgba(255,255,255,.18);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.btn{border:0;border-radius:12px;padding:11px 18px;font:700 14px inherit;font-family:inherit;cursor:pointer;background:var(--p);color:#fff}
+.btn.w2{background:#fff;color:#312e81}.btn.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}.btn.s{padding:7px 12px;font-size:12px}
+h2{font-size:24px;margin:46px 0 6px;font-weight:800}.sub{color:var(--mu);margin:0 0 18px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px;box-shadow:var(--sh)}
+.card h3{margin:0 0 4px;font-size:16px}.mu{color:var(--mu);font-size:13px}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--p) 14%,transparent);margin-bottom:10px}
+.bar{height:10px;border-radius:99px;background:var(--bd);overflow:hidden}.bar b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--p),var(--p2));transition:width .6s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.big{font-size:28px;font-weight:800;letter-spacing:-.5px}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--bd);padding:5px;border-radius:14px;overflow:auto;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:none;color:var(--mu);padding:10px 14px;border-radius:10px;font:600 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--p);color:#fff}
+input,select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:500 14px inherit;font-family:inherit}
+label{font-size:12px;font-weight:700;color:var(--mu);display:block;margin:10px 0 4px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tx{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd)}.tx:last-child{border:0}
+.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--p) 14%,transparent);color:var(--p)}
+.alert{padding:13px 16px;border-radius:14px;margin-bottom:14px;font-weight:600;font-size:14px}
+.alert.w{background:#fef3c7;color:#92400e}.alert.e{background:#fee2e2;color:#991b1b}.alert.o{background:#d1fae5;color:#065f46}
+.in{color:var(--ok)}.out{color:var(--er)}.seg{display:inline-flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden}.seg button{border:0;background:none;color:var(--mu);padding:7px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer}.seg .on{background:var(--p);color:#fff}
+#gate{text-align:center;padding:50px 20px}
+.foot{text-align:center;color:var(--mu);font-size:12px;padding:40px 0 24px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#0f172a;color:#fff;padding:11px 18px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:9}#toast.on{opacity:1}
+</style></head><body>
+<div class="w">
+<nav><div class="logo"><i>◈</i>DompetCerdas</div><div><a href="#dampak">Dampak</a><a href="#fitur">Fitur</a><a href="#app">Aplikasi</a><a href="https://www.instagram.com/zril033" target="_blank" rel="noopener">IG</a></div></nav>
+<header class="hero"><span class="tag">Riset • E-Wallet & Mahasiswa</span>
+<h1>Dampak E-Wallet terhadap Pengelolaan Keuangan Pribadi Mahasiswa</h1>
+<p>Bayar sekali tap memang praktis, tapi uang juga terasa lebih cepat habis. Catat, pantau, dan kendalikan pengeluaranmu dengan ringkasan mingguan–bulanan, target tabungan, limit belanja, dan pengingat.</p>
+<button class="btn w2" onclick="document.getElementById('app').scrollIntoView()">Mulai Kelola Keuangan →</button></header>
+
+<h2 id="dampak">Dampak E-Wallet pada Mahasiswa</h2><p class="sub">Dua sisi yang perlu dikelola, bukan dihindari.</p>
+<div class="grid g4">
+<div class="card"><div class="ico">⚡</div><h3>Kemudahan transaksi</h3><div class="mu">Top-up, bayar kantin, transport online, dan patungan jadi instan dan tercatat otomatis.</div></div>
+<div class="card"><div class="ico">🎁</div><h3>Promo & cashback</h3><div class="mu">Diskon menarik hemat uang, tapi bisa memicu belanja yang sebenarnya tidak direncanakan.</div></div>
+<div class="card"><div class="ico">🧠</div><h3>Belanja impulsif</h3><div class="mu">Tanpa uang tunai, "rasa kehilangan uang" berkurang sehingga pengeluaran kecil mudah menumpuk.</div></div>
+<div class="card"><div class="ico">📊</div><h3>Jejak digital</h3><div class="mu">Riwayat transaksi membantu evaluasi, asalkan dirangkum dan dibaca secara rutin.</div></div></div>
+
+<h2 id="fitur">Fitur Paling Dicari Mahasiswa</h2><p class="sub">Persentase kebutuhan fitur (data penelitian), menjadi dasar prioritas aplikasi ini.</p>
+<div class="card" id="demand"></div>
+
+<h2 id="app">Aplikasi Keuangan Pribadi</h2><p class="sub">Data tersimpan di database dan hanya bisa dilihat oleh akunmu sendiri.</p>
+<div id="root"><div class="card" id="gate">Memuat…</div></div>
+<div class="foot">© 2026 DompetCerdas · Proyek riset keuangan mahasiswa<br>Dibuat oleh <a href="https://www.instagram.com/zril033" target="_blank" rel="noopener" style="color:var(--p);font-weight:700;text-decoration:none">@zril033</a></div>
+</div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const CATS=['Makanan','Transport','Hiburan','Belanja Online','Pendidikan','Lainnya'],WAL=['GoPay','OVO','DANA','ShopeePay','LinkAja'];
+const DEM=[['Target tabungan',66],['Ringkasan pengeluaran',55],['Pengingat batas',37],['Limit belanja',16]];
+$('#demand').innerHTML=DEM.map(([n,v])=>`<div style="margin:10px 0"><div class="row"><b>${n}</b><b>±${v}%</b></div><div class="bar"><b style="width:${v}%"></b></div></div>`).join('');
+let db=null,uid=null,S={name:'',tx:[],goals:[],limit:0,remind:80},tab='sum',per='w',ready=false,tm;
+const today=()=>new Date().toISOString().slice(0,10),uuid=()=>Math.random().toString(36).slice(2,9);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)}
+function save(){if(!ready)return;clearTimeout(tm);tm=setTimeout(async()=>{const copy=JSON.parse(JSON.stringify(S));try{localStorage.setItem('dc',JSON.stringify(copy))}catch(e){}try{if(db){await db.collection('data/users/'+uid).doc('main').set(copy)}}catch(e){toast('Tersimpan di perangkat, tapi gagal ke database: '+((e&&(e.code||e.message))||'error'))}},400)}
+async function init(){
+ try{const u=await claude.use('user');uid=u&&await u.id();db=uid?await claude.use('db'):null}catch(e){}
+ try{
+  if(db){const d=await db.collection('data/users/'+uid).doc('main').get();if(d.exists)S=Object.assign(S,JSON.parse(JSON.stringify(d.data())))}
+  else{const l=localStorage.getItem('dc');if(l)S=Object.assign(S,JSON.parse(l))}
+ }catch(e){}
+ ready=true;render();
+}
+function mon(d){return d.slice(0,7)}
+function wkStart(){const d=new Date();const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return d}
+function iso(d){return d.toISOString().slice(0,10)}
+function monthSpent(){return S.tx.filter(t=>t.t=='out'&&mon(t.d)==mon(today())).reduce((a,t)=>a+t.a,0)}
+function render(){
+ const r=$('#root');
+ if(!S.name){r.innerHTML=`<div class="card" id="gate"><div class="ico" style="margin:0 auto 10px">🎓</div><h3>${db?'Selamat datang! Lengkapi profilmu':'Mode tamu (data tersimpan di perangkat ini)'}</h3><p class="mu">${db?'Akunmu terdaftar otomatis lewat login Claude. Datamu tersimpan aman di database dan terhubung ke akunmu.':'Buka lewat tautan terbitan dan masuk untuk menyimpan data online.'}</p><div style="max-width:320px;margin:auto"><input id="nm" placeholder="Nama panggilan"><br><br><button class="btn" style="width:100%" onclick="go()">Mulai</button></div></div>`;return}
+ const sp=monthSpent(),pct=S.limit?sp/S.limit*100:0;
+ let al='';
+ if(S.limit&&pct>=100)al=`<div class="alert e">🚨 Limit bulanan terlampaui! Kamu sudah menghabiskan ${rp(sp)} dari ${rp(S.limit)}.</div>`;
+ else if(S.limit&&pct>=S.remind)al=`<div class="alert w">⏰ Pengingat: pengeluaran bulan ini sudah ${Math.round(pct)}% dari limit (sisa ${rp(S.limit-sp)}).</div>`;
+ r.innerHTML=`<div class="row" style="margin-bottom:14px"><div><b style="font-size:18px">Halo, ${esc(S.name)} 👋</b><div class="mu">${db?'☁️ Tersimpan online di database':'💾 Mode lokal'}</div></div></div>${al}
+ <div class="tabs">${[['sum','📊 Ringkasan'],['tx','💳 Transaksi'],['goal','🎯 Target Tabungan'],['lim','🔔 Limit & Pengingat'],['ins','🧠 Analisis']].map(([k,n])=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';render()">${n}</button>`).join('')}</div><div id="v"></div>`;
+ ({sum:vSum,tx:vTx,goal:vGoal,lim:vLim,ins:vIns})[tab]();
+}
+function go(){const n=$('#nm').value.trim();if(!n)return toast('Isi nama dulu');S.name=n;save();render()}
+function vSum(){
+ const out=S.tx.filter(t=>t.t=='out'),now=new Date();let bars=[],sel;
+ if(per=='w'){const s=wkStart();for(let i=0;i<7;i++){const d=new Date(s);d.setDate(s.getDate()+i);const k=iso(d);bars.push([['Sen','Sel','Rab','Kam','Jum','Sab','Min'][i],out.filter(t=>t.d==k).reduce((a,t)=>a+t.a,0)])}
+  const a=iso(s),b=iso(new Date(s.getTime()+6*864e5));sel=S.tx.filter(t=>t.d>=a&&t.d<=b)}
+ else{for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),k=d.toISOString().slice(0,7);bars.push([d.toLocaleDateString('id-ID',{month:'short'}),out.filter(t=>mon(t.d)==k).reduce((a,t)=>a+t.a,0)])}
+  sel=S.tx.filter(t=>mon(t.d)==mon(today()))}
+ const o=sel.filter(t=>t.t=='out'),i=sel.filter(t=>t.t=='in'),to=o.reduce((a,t)=>a+t.a,0),ti=i.reduce((a,t)=>a+t.a,0),mx=Math.max(1,...bars.map(b=>b[1]));
+ const cat=CATS.map(c=>[c,o.filter(t=>t.c==c).reduce((a,t)=>a+t.a,0)]).filter(c=>c[1]).sort((a,b)=>b[1]-a[1]);
+ const top=cat[0];
+ $('#v').innerHTML=`<div class="row" style="margin-bottom:12px"><h3 style="margin:0">Ringkasan ${per=='w'?'Mingguan':'Bulanan'}</h3><div class="seg"><button class="${per=='w'?'on':''}" onclick="per='w';render()">Mingguan</button><button class="${per=='m'?'on':''}" onclick="per='m';render()">Bulanan</button></div></div>
+ <div class="grid g4" style="margin-bottom:14px"><div class="card"><div class="mu">Pengeluaran</div><div class="big out">${rp(to)}</div></div><div class="card"><div class="mu">Pemasukan</div><div class="big in">${rp(ti)}</div></div><div class="card"><div class="mu">Selisih</div><div class="big">${rp(ti-to)}</div></div><div class="card"><div class="mu">Kategori terbesar</div><div class="big" style="font-size:20px">${top?esc(top[0]):'–'}</div></div></div>
+ <div class="grid g2"><div class="card"><h3>Grafik pengeluaran</h3><svg viewBox="0 0 320 170" width="100%">${bars.map((b,k)=>{const h=b[1]/mx*120,x=k*(320/bars.length)+6,w=320/bars.length-12;return `<rect x="${x}" y="${135-h}" width="${w}" height="${Math.max(h,2)}" rx="6" fill="var(--p)" opacity="${b[1]?1:.25}"/><text x="${x+w/2}" y="156" text-anchor="middle" font-size="11" fill="var(--mu)">${b[0]}</text>`}).join('')}</svg></div>
+ <div class="card"><h3>Per kategori</h3>${cat.length?cat.map(([c,v])=>`<div style="margin:9px 0"><div class="row mu"><span>${esc(c)}</span><b>${rp(v)}</b></div><div class="bar"><b style="width:${v/to*100}%"></b></div></div>`).join(''):'<p class="mu">Belum ada pengeluaran pada periode ini. Tambahkan di tab Transaksi.</p>'}</div></div>
+ ${top?`<div class="alert o" style="margin-top:14px">💡 Insight: ${Math.round(top[1]/to*100)}% pengeluaranmu ada di <b>${esc(top[0])}</b>. Pertimbangkan membuat limit khusus untuk kategori ini.</div>`:''}`}
+function vTx(){
+ $('#v').innerHTML=`<div class="grid g2"><div class="card"><h3>Tambah transaksi</h3><div class="f"><div><label>Jenis</label><select id="tt"><option value="out">Pengeluaran</option><option value="in">Pemasukan</option></select></div><div><label>Nominal (Rp)</label><input id="ta" type="number" min="1" placeholder="25000"></div><div><label>Kategori</label><select id="tc">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label>E-Wallet</label><select id="tw">${WAL.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label>Tanggal</label><input id="td" type="date" value="${today()}"></div><div><label>Catatan</label><input id="tn" maxlength="60" placeholder="Makan siang"></div></div><br><button class="btn" onclick="addTx()">Simpan transaksi</button></div>
+ <div class="card"><h3>Riwayat terbaru</h3>${S.tx.length?[...S.tx].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,12).map(t=>`<div class="tx"><div><b>${esc(t.n||t.c)}</b><div class="mu">${t.d} · <span class="pill">${esc(t.w)}</span> ${esc(t.c)}</div></div><div class="row"><b class="${t.t}">${t.t=='in'?'+':'−'}${rp(t.a)}</b><button class="btn g s" onclick="delTx('${t.id}')">✕</button></div></div>`).join(''):'<p class="mu">Belum ada transaksi.</p>'}</div></div>`}
+function addTx(){const a=+$('#ta').value;if(!(a>0))return toast('Masukkan nominal yang valid');
+ S.tx.push({id:uuid(),t:$('#tt').value,a,c:$('#tc').value,w:$('#tw').value,d:$('#td').value||today(),h:new Date().getHours(),n:$('#tn').value.trim()});save();
+ const sp=monthSpent();if(S.limit&&sp>=S.limit)toast('🚨 Limit bulanan terlampaui!');else if(S.limit&&sp/S.limit*100>=S.remind)toast('⏰ Mendekati limit belanja bulanan');else toast('Transaksi tersimpan ✓');render()}
+function delTx(id){S.tx=S.tx.filter(t=>t.id!=id);save();render()}
+function vGoal(){
+ $('#v').innerHTML=`<div class="grid g2"><div class="card"><h3>Buat target tabungan</h3><label>Nama target</label><input id="gn" maxlength="40" placeholder="Laptop baru"><div class="f"><div><label>Target (Rp)</label><input id="gt" type="number" min="1"></div><div><label>Tenggat</label><input id="gd" type="date"></div></div><br><button class="btn" onclick="addGoal()">Tambah target</button></div>
+ <div class="card"><h3>Target saya</h3>${S.goals.length?S.goals.map(g=>{const p=Math.min(100,g.s/g.t*100),dl=g.d?Math.ceil((new Date(g.d)-new Date())/864e5):0,need=g.d&&dl>0?Math.max(0,g.t-g.s)/Math.max(1,dl/7):0;
+ return `<div style="margin:14px 0"><div class="row"><b>🎯 ${esc(g.n)}</b><button class="btn g s" onclick="delGoal('${g.id}')">✕</button></div><div class="bar" style="margin:8px 0"><b style="width:${p}%"></b></div><div class="row mu"><span>${rp(g.s)} / ${rp(g.t)} (${Math.round(p)}%)</span>${g.d&&dl>0&&p<100?`<span>±${rp(need)}/minggu</span>`:p>=100?'<span>✅ Tercapai!</span>':''}</div><div class="row" style="margin-top:8px"><input id="dp${g.id}" type="number" placeholder="Setor (Rp)"><button class="btn s" onclick="dep('${g.id}')">Setor</button></div></div>`}).join(''):'<p class="mu">Belum ada target. Mulai dengan target kecil!</p>'}</div></div>`}
+function addGoal(){const n=$('#gn').value.trim(),t=+$('#gt').value;if(!n||!(t>0))return toast('Lengkapi nama & target');S.goals.push({id:uuid(),n,t,s:0,d:$('#gd').value});save();render()}
+function dep(id){const g=S.goals.find(x=>x.id==id),v=+$('#dp'+id).value;if(!(v>0))return toast('Nominal tidak valid');g.s+=v;save();toast(g.s>=g.t?'🎉 Target tercapai!':'Setoran dicatat ✓');render()}
+function delGoal(id){S.goals=S.goals.filter(g=>g.id!=id);save();render()}
+function vLim(){const sp=monthSpent(),p=S.limit?Math.min(100,sp/S.limit*100):0;
+ $('#v').innerHTML=`<div class="grid g2"><div class="card"><h3>Limit belanja bulanan</h3><label>Batas pengeluaran per bulan (Rp)</label><input id="lm" type="number" min="0" value="${S.limit||''}" placeholder="1500000"><label>Ingatkan saat mencapai</label><select id="rm">${[50,70,80,90].map(v=>`<option value="${v}" ${S.remind==v?'selected':''}>${v}% dari limit</option>`).join('')}</select><br><br><button class="btn" onclick="saveLim()">Simpan pengaturan</button></div>
+ <div class="card"><h3>Status bulan ini</h3>${S.limit?`<div class="big">${rp(sp)}</div><div class="mu">dari ${rp(S.limit)} · sisa ${rp(Math.max(0,S.limit-sp))}</div><div class="bar" style="margin:12px 0"><b style="width:${p}%;background:${p>=100?'var(--er)':p>=S.remind?'var(--wa)':''}"></b></div><div class="mu">Rata-rata aman: ${rp(S.limit/30)}/hari</div>`:'<p class="mu">Atur limit untuk mengaktifkan pengingat otomatis.</p>'}</div></div>`}
+const SMALL=30000;
+function vIns(){
+ const m=mon(today()),mt=S.tx.filter(t=>mon(t.d)==m),o=mt.filter(t=>t.t=='out'),to=o.reduce((a,t)=>a+t.a,0),ti=mt.filter(t=>t.t=='in').reduce((a,t)=>a+t.a,0);
+ const wal=WAL.map(w=>[w,o.filter(t=>t.w==w).reduce((a,t)=>a+t.a,0),o.filter(t=>t.w==w).length]).filter(w=>w[1]).sort((a,b)=>b[1]-a[1]);
+ const sm=o.filter(t=>t.a<=SMALL),smT=sm.reduce((a,t)=>a+t.a,0),late=o.filter(t=>t.h!=null&&(t.h>=22||t.h<4)),lateT=late.reduce((a,t)=>a+t.a,0),smPct=to?smT/to:0;
+ let sc=0,det=[];
+ const sv=ti>0?Math.max(0,Math.min(1,(ti-to)/ti/0.2)):0;sc+=sv*35;det.push(['Rasio tabungan (target ≥20% pemasukan)',Math.round(sv*35),35]);
+ const lm=S.limit?Math.max(0,Math.min(1,1-Math.max(0,to/S.limit-0.8)/0.4)):0.5;sc+=lm*30;det.push(['Kepatuhan limit belanja',Math.round(lm*30),30]);
+ const gp=S.goals.length?S.goals.reduce((a,g)=>a+Math.min(1,g.s/g.t),0)/S.goals.length:0;sc+=gp*15;det.push(['Progres target tabungan',Math.round(gp*15),15]);
+ const im=to?Math.max(0,1-smPct/0.5):0.5;sc+=im*20;det.push(['Kendali belanja kecil/impulsif',Math.round(im*20),20]);
+ sc=Math.round(sc);const lv=sc>=75?['Sehat 💚','var(--ok)']:sc>=50?['Cukup ⚠️','var(--wa)']:['Perlu perhatian 🚨','var(--er)'];
+ $('#v').innerHTML=`<div class="grid g2"><div class="card"><h3>Skor kesehatan keuangan (bulan ini)</h3><div class="big" style="color:${lv[1]}">${sc}<span class="mu">/100</span> · ${lv[0]}</div><div class="bar" style="margin:10px 0"><b style="width:${sc}%"></b></div>${det.map(d=>`<div class="row mu" style="margin:4px 0"><span>${d[0]}</span><b>${d[1]}/${d[2]}</b></div>`).join('')}<p class="mu">${to?'':'Tambah transaksi bulan ini agar skor lebih akurat.'}</p></div>
+ <div class="card"><h3>Pengeluaran per e-wallet</h3>${wal.length?wal.map(([w,v,c])=>`<div style="margin:9px 0"><div class="row mu"><span>${esc(w)} · ${c}x</span><b>${rp(v)}</b></div><div class="bar"><b style="width:${v/to*100}%"></b></div></div>`).join(''):'<p class="mu">Belum ada pengeluaran bulan ini.</p>'}</div></div>
+ <div class="card" style="margin-top:14px"><h3>🧠 Deteksi belanja impulsif</h3><p class="mu">Transaksi kecil (≤ ${rp(SMALL)}) terasa ringan saat dibayar e-wallet, tapi mudah menumpuk.</p><div class="grid g4"><div><div class="mu">Transaksi kecil</div><div class="big">${sm.length}x</div></div><div><div class="mu">Total "uang bocor"</div><div class="big out">${rp(smT)}</div></div><div><div class="mu">Porsi dari pengeluaran</div><div class="big">${Math.round(smPct*100)}%</div></div><div><div class="mu">Belanja larut malam (22.00–04.00)</div><div class="big">${late.length}x · ${rp(lateT)}</div></div></div>${to&&smPct>.4?'<div class="alert w" style="margin-top:12px">⚠️ Lebih dari 40% pengeluaranmu berupa transaksi kecil. Coba batasi jajan harian.</div>':''}</div>
+ <div class="card" style="margin-top:14px"><div class="row"><div><h3>Unduh laporan</h3><div class="mu">Laporan rapi berisi ringkasan, rekap kategori, dan daftar transaksi (buka di Excel).</div></div><div class="row"><button class="btn" onclick="dlX()">⬇ Excel</button><button class="btn g" onclick="dl()">CSV</button></div></div></div>`}
+async function saveFile(name,data,type){try{const d=typeof claude!=='undefined'&&await claude.use('downloads');if(d){await d.save({filename:name,data});return}}catch(e){}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Laporan diunduh ✓')}
+async function dl(){
+ const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',rows=[['Tanggal','Jenis','Kategori','E-Wallet','Nominal','Catatan']].concat([...S.tx].sort((a,b)=>a.d.localeCompare(b.d)).map(t=>[t.d,t.t=='in'?'Pemasukan':'Pengeluaran',t.c,t.w,t.a,t.n]));
+ await saveFile('laporan-keuangan-'+today()+'.csv','\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv')}
+async function dlX(){
+ const e=esc,f=d=>d.split('-').reverse().join('/'),N=v=>`<td style="mso-number-format:'#,##0';text-align:right;border:1px solid #ccc">${v}</td>`;
+ const tx=[...S.tx].sort((a,b)=>a.d.localeCompare(b.d)),o=tx.filter(t=>t.t=='out'),sum=a=>a.reduce((s,t)=>s+t.a,0),to=sum(o),ti=sum(tx.filter(t=>t.t=='in'));
+ const th='style="background:#4f46e5;color:#fff;font-weight:bold;border:1px solid #4f46e5;text-align:center"',td='style="border:1px solid #ccc"';
+ const H=s=>`<tr><td colspan="7" style="font-weight:bold;font-size:13pt;color:#312e81">${s}</td></tr>`,B='<tr><td colspan="7"></td></tr>';
+ const R=(l,v)=>`<tr><td colspan="3" ${td}>${l}</td>${N(v)}</tr>`;
+ const cat=CATS.map(c=>[c,sum(o.filter(t=>t.c==c))]).filter(c=>c[1]).sort((a,b)=>b[1]-a[1]);
+ const html='\ufeff'+`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table>
+<col width="40"><col width="90"><col width="100"><col width="130"><col width="100"><col width="110"><col width="220">
+<tr><td colspan="7" style="font-weight:bold;font-size:16pt">Laporan Keuangan DompetCerdas</td></tr>
+<tr><td colspan="7">Nama: ${e(S.name)} · Dicetak: ${f(today())}</td></tr>${B}
+${H('Ringkasan')}${R('Total pemasukan (Rp)',ti)}${R('Total pengeluaran (Rp)',to)}${R('Selisih (Rp)',ti-to)}${B}
+${H('Pengeluaran per kategori')}${cat.map(([c,v])=>R(e(c),v)).join('')}${B}
+${H('Daftar transaksi')}
+<tr><td ${th}>No</td><td ${th}>Tanggal</td><td ${th}>Jenis</td><td ${th}>Kategori</td><td ${th}>E-Wallet</td><td ${th}>Nominal (Rp)</td><td ${th}>Catatan</td></tr>
+${tx.map((t,k)=>`<tr><td ${td} align="center">${k+1}</td><td ${td} align="center">${f(t.d)}</td><td ${td}>${t.t=='in'?'Pemasukan':'Pengeluaran'}</td><td ${td}>${e(t.c)}</td><td ${td}>${e(t.w)}</td>${N(t.a)}<td ${td}>${e(t.n||'')}</td></tr>`).join('')}
+</table></body></html>`;
+ await saveFile('laporan-keuangan-'+today()+'.xls',html,'application/vnd.ms-excel')}
+function saveLim(){S.limit=+$('#lm').value||0;S.remind=+$('#rm').value;save();toast('Pengaturan tersimpan ✓');render()}
+init();
+</script></body></html>
